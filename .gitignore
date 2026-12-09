@@ -36,4 +36,9 @@ build/
 .vscode/
 
 ### Mac OS ###
-.DS_Store
+.DS_Storetarget/
+.idea/workspace.xml
+.idea/shelf/
+target/
+.idea/workspace.xml
+.idea/shelf/
