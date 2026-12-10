@@ -3,25 +3,38 @@ package duoc.cl.dsy1102etcasogolazosur.model;
 import java.util.List;
 
 public class ReservaFutbol extends Reserva implements Iluminable{
-    public List<String> tipoPasto;
-    public boolean conArbitro;
+    public static final String PASTO_SINTETICO = "SINTETICO";
+    public static final String PASTO_NATURAL = "NATURAL";
+    public static final List<String> TIPOS_PASTO = List.of(PASTO_SINTETICO, PASTO_NATURAL);
 
-    public ReservaFutbol(List<String> tipoPasto, boolean conArbitro) {
-        this.tipoPasto = tipoPasto;
-        this.conArbitro = conArbitro;
+    private static final int VALOR_HORA = 25000;
+    private static final int RECARGO_NATURAL_PORCENTAJE = 20;
+    private static final int COSTO_ARBITRO = 12000;
+
+    private String tipoPasto;
+    private boolean conArbitro;
+    private boolean conLuz;
+
+    public ReservaFutbol() {
     }
 
-    public ReservaFutbol(List<String> estado, int horas, String codigo, int id, Cliente cliente, List<String> tipoPasto, boolean conArbitro) {
-        super(estado, horas, codigo, id, cliente);
-        this.tipoPasto = tipoPasto;
-        this.conArbitro = conArbitro;
+    public ReservaFutbol(String codigo, int horas, Cliente cliente,
+                         String tipoPasto, boolean conArbitro, boolean conLuz) {
+        super(codigo, horas, cliente);
+        setTipoPasto(tipoPasto);
+        setConArbitro(conArbitro);
+        setConLuz(conLuz);
     }
 
-    public List<String> getTipoPasto() {
+    public String getTipoPasto() {
         return tipoPasto;
     }
 
-    public void setTipoPasto(List<String> tipoPasto) {
+    /** SINTETICO o NATURAL. */
+    public void setTipoPasto(String tipoPasto) {
+        if (tipoPasto == null || !TIPOS_PASTO.contains(tipoPasto)) {
+            throw new IllegalArgumentException("El tipo de pasto debe ser SINTETICO o NATURAL.");
+        }
         this.tipoPasto = tipoPasto;
     }
 
@@ -34,21 +47,35 @@ public class ReservaFutbol extends Reserva implements Iluminable{
     }
 
     @Override
-    public int calcularCosto() {
-        return 0;
+    public boolean isConLuz() {
+        return conLuz;
     }
 
-    @Override
-    public boolean isConLuz() {
-        return false;
+    public void setConLuz(boolean conLuz) {
+        this.conLuz = conLuz;
     }
 
     @Override
     public int calcularCostoLuz() {
-        if (isConLuz()){
-            return 6000;
-        }else{
-            return 0;
+        return conLuz ? COSTO_LUZ : 0;
+    }
+
+    @Override
+    public int calcularCosto() {
+        int valorHoras = getHoras() * VALOR_HORA;
+        if (PASTO_NATURAL.equals(tipoPasto)) {
+            valorHoras = valorHoras + valorHoras * RECARGO_NATURAL_PORCENTAJE / 100;
         }
+        int total = valorHoras;
+        if (conArbitro) {
+            total += COSTO_ARBITRO;
+        }
+        total += calcularCostoLuz();
+        return total;
+    }
+
+    @Override
+    public String getTipo() {
+        return "Fútbol";
     }
 }

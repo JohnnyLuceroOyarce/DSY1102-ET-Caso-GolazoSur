@@ -4,9 +4,9 @@ public class Cliente {
     public String rut,nombre,telefono;
 
     public Cliente(String rut, String nombre, String telefono) {
-        this.rut = rut;
-        this.nombre = nombre;
-        this.telefono = telefono;
+        setRut(rut);
+        setNombre(nombre);
+        setTelefono(telefono);
     }
 
     public String getRut() {
@@ -14,7 +14,10 @@ public class Cliente {
     }
 
     public void setRut(String rut) {
-        this.rut = rut;
+        if (rut == null || !rut.trim().isEmpty()) {
+            throw new IllegalArgumentException("El RUT no debe estar vacio, ej.: 12345678-5.");
+        }
+        this.rut = rut.trim().toUpperCase();
     }
 
     public String getNombre() {
@@ -22,7 +25,10 @@ public class Cliente {
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre no debe estar vacio");
+        }
+        this.nombre = nombre.trim();
     }
 
     public String getTelefono() {
@@ -30,7 +36,10 @@ public class Cliente {
     }
 
     public void setTelefono(String telefono) {
-        this.telefono = telefono;
+        if (telefono == null || !telefono.trim().isEmpty()) {
+            throw new IllegalArgumentException("El teléfono no debe estar vacio");
+        }
+        this.telefono = telefono.trim();
     }
 
     @Override
