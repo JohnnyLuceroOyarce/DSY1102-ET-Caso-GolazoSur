@@ -1,16 +1,137 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="duoc.cl.dsy1102etcasogolazosur.controller.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
-
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+<BorderPane prefHeight="520.0" prefWidth="980.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="duoc.cl.dsy1102etcasogolazosur.controller.HelloController">
+   <top>
+      <Label text="GolazoSur — Registro de arriendos" BorderPane.alignment="CENTER_LEFT">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+         <BorderPane.margin>
+            <Insets bottom="8.0" left="16.0" right="16.0" top="12.0" />
+         </BorderPane.margin>
+      </Label>
+   </top>
+   <left>
+      <VBox prefHeight="422.0" prefWidth="275.0" spacing="10.0" BorderPane.alignment="TOP_LEFT">
+         <children>
+            <Label prefHeight="19.0" prefWidth="176.0" text="Datos del arriendo">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <GridPane hgap="8.0" vgap="8.0">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="80.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <Label text="Tipo cancha" GridPane.rowIndex="0" />
+                  <ComboBox fx:id="cmbTipo" maxWidth="1.7976931348623157E308" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <Label text="Código" GridPane.rowIndex="1" />
+                  <TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Horas de uso" GridPane.rowIndex="2" />
+                  <ComboBox prefHeight="25.0" prefWidth="191.0" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               </children>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+            </GridPane>
+            <Separator />
+            <Label text="Datos de cancha de Futbol" />
+            <GridPane hgap="8.0" vgap="8.0">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="80.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <Label text="Tipo de pasto" GridPane.rowIndex="0" />
+                  <ComboBox fx:id="cmbPasto" prefHeight="25.0" prefWidth="187.0" GridPane.columnIndex="1" />
+               </children>
+               <rowConstraints>
+                  <RowConstraints />
+               </rowConstraints>
+            </GridPane>
+            <CheckBox fx:id="chlConArbitro" text="Con arbrito" />
+            <CheckBox fx:id="chkConluz" text="Con luz" />
+            <Separator />
+            <Label text="Datos de cancha de tenis" />
+            <GridPane hgap="8.0" prefWidth="300.0" vgap="8.0">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="80.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints />
+               </rowConstraints>
+            </GridPane>
+            <GridPane hgap="8.0" layoutX="10.0" layoutY="215.0" vgap="8.0">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="80.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+               <children>
+                  <Label text="Superficie" GridPane.rowIndex="0" />
+                  <ComboBox fx:id="cmbSuperficie" prefHeight="25.0" prefWidth="186.0" GridPane.columnIndex="1" />
+               </children>
+               <rowConstraints>
+                  <RowConstraints />
+               </rowConstraints>
+            </GridPane>
+            <CheckBox fx:id="chkRaquetas" text="Arrienda raquetas" />
+            <Separator />
+            <HBox spacing="8.0">
+               <children>
+                  <Button fx:id="btnRegistrar" defaultButton="true" mnemonicParsing="false" onAction="#registrarArriendo" prefWidth="130.0" text="Registrar" />
+                  <Button fx:id="cancelar" mnemonicParsing="false" onAction="#btnCancelar" text="Cancelar edición" />
+               </children>
+            </HBox>
+         </children>
+         <BorderPane.margin>
+            <Insets bottom="8.0" left="16.0" right="8.0" top="4.0" />
+         </BorderPane.margin>
+      </VBox>
+   </left>
+   <center>
+      <VBox spacing="8.0" BorderPane.alignment="CENTER">
+         <children>
+            <TableView fx:id="tablaEquipos" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colNombre" prefWidth="93.3333410024643" text="Nombre Cliente" />
+                  <TableColumn fx:id="colTipoChancha" prefWidth="111.00003814697266" text="Tipo cancha" />
+                  <TableColumn fx:id="colCodigo" prefWidth="94.99998474121094" text="Código" />
+                  <TableColumn fx:id="colHorasUso" prefWidth="67.66668701171875" text="Uso" />
+                  <TableColumn fx:id="colEstado" prefWidth="116.0" text="Estado" />
+                  <TableColumn fx:id="colCosto" prefWidth="172.66665649414062" text="Costo arriendo" />
+               </columns>
+               <placeholder>
+                  <Label text="No hay equipos para mostrar." />
+               </placeholder>
+            </TableView>
+            <HBox spacing="8.0">
+               <children>
+                  <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#editarArriendo" text="Editar" />
+                  <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminarArriendo" text="Eliminar" />
+               </children>
+            </HBox>
+         </children>
+         <BorderPane.margin>
+            <Insets bottom="8.0" left="8.0" right="16.0" top="4.0" />
+         </BorderPane.margin>
+      </VBox>
+   </center>
+   <bottom>
+      <Label fx:id="lblMensaje" maxWidth="1.7976931348623157E308" style="-fx-background-color: #eef4ec; -fx-border-color: #b9cfb3; -fx-padding: 8;" text="Mensajes" wrapText="true" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="12.0" left="16.0" right="16.0" />
+         </BorderPane.margin>
+      </Label>
+   </bottom>
+</BorderPane>
