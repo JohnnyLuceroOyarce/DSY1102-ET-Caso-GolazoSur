@@ -1,7 +1,13 @@
 package duoc.cl.dsy1102etcasogolazosur.controller;
 
 import duoc.cl.dsy1102etcasogolazosur.Repository.ReservaRepository;
+import duoc.cl.dsy1102etcasogolazosur.dao.PersistenciaException;
+import duoc.cl.dsy1102etcasogolazosur.dao.ReservaDao;
 import duoc.cl.dsy1102etcasogolazosur.model.Reserva;
+import duoc.cl.dsy1102etcasogolazosur.model.ReservaFutbol;
+import duoc.cl.dsy1102etcasogolazosur.model.ReservaTenis;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -21,16 +27,22 @@ import java.util.Locale;
 
 public class HelloController {
 
-    private final ReservaRepository reservaRepositoryRepository = new ReservaRepository();
-    private final ObservableList<Reserva> personas = FXCollections.observableArrayList();
+    private final ReservaRepository reservaRepository = new ReservaRepository();
+    private final ObservableList<Reserva> reservas = FXCollections.observableArrayList();
+
+
+    MensajesController mensaje = new MensajesController();
 
     @FXML private TableView<Reserva> tablaArriendos;
+    @FXML private TableColumn<Reserva,Integer> colId;
+    @FXML private TableColumn<Reserva,String> colRut;
+    @FXML private TableColumn<Reserva,String> colTelefono;
     @FXML private TableColumn<Reserva,String> colNombre;
     @FXML private TableColumn<Reserva,String> colTipoChancha;
     @FXML private TableColumn<Reserva,String> colCodigo;
     @FXML private TableColumn<Reserva,Number> colHorasUso;
     @FXML private TableColumn<Reserva,String> colEstado;
-    @FXML private TableColumn<Reserva,Number> colCosto;
+    @FXML private TableColumn<Reserva,Integer> colCosto;
     @FXML private Label lblMensaje;
     @FXML private Button btnEliminar;
     @FXML private Button btnEditar;
@@ -46,7 +58,20 @@ public class HelloController {
     @FXML private Label welcomeText;
 
     @FXML
-    private void initialize() {}
+    private void initialize() {
+        cmbTipo.setItems(FXCollections.observableArrayList(Reserva.CANCHAS));
+        cmbPasto.setItems(FXCollections.observableArrayList(ReservaFutbol.TIPOS_PASTO));
+        cmbSuperficie.setItems(FXCollections.observableArrayList(ReservaTenis.SUPERFICIES));
+        colId.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getId()));
+        colRut.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getRut()));
+        colTelefono.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getTelefono()));
+        colHorasUso.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getHoras()));
+        colEstado.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getEstado()));
+        tablaArriendos.setPlaceholder(new Label("No hay reservas registradas."));
+
+        limpiarCampos();
+
+    }
 
     @FXML
     public void editarArriendo() {
@@ -54,7 +79,16 @@ public class HelloController {
     }
     @FXML
     public void eliminarArriendo() {
-        
+        Reserva reservaSeleccionado = tablaArriendos.getSelectionModel().getSelectedItem();
+        if (reservaSeleccionado == null) {
+            mensaje.mostrarError("Debe seleccionar una reserva para eliminar");
+            return;
+        }
+        try {
+            reservaRepository.eliminar(reservaSeleccionado);
+        } catch (Exception e) {
+            mensaje.mostrarError(e.getMessage());
+        }
     }
     @FXML
     public void btnCancelar() {
@@ -64,4 +98,9 @@ public class HelloController {
     public void registrarArriendo() {
         
     }
+    public void limpiarCampos(){
+
+    }
+
+
 }

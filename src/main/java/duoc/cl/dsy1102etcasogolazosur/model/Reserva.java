@@ -12,6 +12,9 @@ public abstract class Reserva {
     public static final String ESTADO_FINALIZADA = "FINALIZADA";
     public static final List<String> ESTADOS = List.of(ESTADO_RESERVADA, ESTADO_EN_JUEGO, ESTADO_FINALIZADA);
 
+    public static String CANCHA_FUTBOL="CANCHA DE FUTBOL";
+    public static String CANCHA_TENIS="CANCHA DE TENIS";
+    public static final List<String> CANCHAS= List.of(CANCHA_FUTBOL, CANCHA_TENIS);
     private int id;
     private String codigo;
     private int horas;
