@@ -33,7 +33,7 @@
                   <Label text="Tipo cancha" GridPane.rowIndex="0" />
                   <ComboBox fx:id="cmbTipo" maxWidth="1.7976931348623157E308" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
                   <Label text="Código" GridPane.rowIndex="1" />
-                  <TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextField fx:id="txtCodigo" promptText="Ej: RES-0001" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                   <Label text="Horas de uso" GridPane.rowIndex="2" />
                   <ComboBox fx:id="cmbHoras" prefHeight="25.0" prefWidth="191.0" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                   <Label text="Cliente" GridPane.rowIndex="3" />

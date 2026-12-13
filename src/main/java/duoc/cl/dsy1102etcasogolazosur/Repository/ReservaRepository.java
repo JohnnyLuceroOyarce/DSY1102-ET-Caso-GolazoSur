@@ -21,6 +21,16 @@ public class ReservaRepository {
     }
 
 
+    /** Revisa si ya existe una reserva con ese código (se ignora la reserva con idExcluido). */
+    public boolean existeCodigo(String codigo, int idExcluido){
+        for (Reserva r : reserva) {
+            if (r.getCodigo().equalsIgnoreCase(codigo.trim()) && r.getId() != idExcluido) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void guardar(Reserva reserva){
         reservaMysqlDao.insertar(reserva);
         cargar();

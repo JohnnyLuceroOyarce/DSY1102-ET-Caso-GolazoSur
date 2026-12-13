@@ -45,7 +45,7 @@ public abstract class Reserva {
 
     /** Formato RES-NNNN: prefijo RES, guion y 4 dígitos (ej.: RES-0001). */
     public void setCodigo(String codigo) {
-        if (codigo == null || !codigo.trim().isEmpty()) {
+        if (codigo == null) {
             throw new IllegalArgumentException("El código no debe estar vacio, ej.: RES-0001.");
         }
         this.codigo = codigo.trim().toUpperCase();

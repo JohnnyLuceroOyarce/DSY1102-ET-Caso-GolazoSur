@@ -14,7 +14,7 @@ public class Cliente {
     }
 
     public void setRut(String rut) {
-        if (rut == null || !rut.trim().isEmpty()) {
+        if (rut == null) {
             throw new IllegalArgumentException("El RUT no debe estar vacio, ej.: 12345678-5.");
         }
         this.rut = rut.trim().toUpperCase();
@@ -25,7 +25,7 @@ public class Cliente {
     }
 
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.trim().isEmpty()) {
+        if (nombre == null) {
             throw new IllegalArgumentException("El nombre no debe estar vacio");
         }
         this.nombre = nombre.trim();
@@ -36,7 +36,7 @@ public class Cliente {
     }
 
     public void setTelefono(String telefono) {
-        if (telefono == null || !telefono.trim().isEmpty()) {
+        if (telefono == null) {
             throw new IllegalArgumentException("El teléfono no debe estar vacio");
         }
         this.telefono = telefono.trim();
