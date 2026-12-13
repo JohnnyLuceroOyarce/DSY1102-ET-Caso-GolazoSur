@@ -1,0 +1,53 @@
+-- =====================================================================
+-- Complejo Deportivo GolazoSur - Base de datos (MySQL 8.0.16 o superior)
+-- Ejecutar completo en MySQL Workbench antes de correr la aplicación.
+-- =====================================================================
+
+DROP DATABASE IF EXISTS golazosur;
+CREATE DATABASE golazosur CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
+USE golazosur;
+
+CREATE TABLE cliente (
+                         rut       VARCHAR(10)  NOT NULL,
+                         nombre    VARCHAR(40)  NOT NULL,
+                         telefono  CHAR(9)      NOT NULL,
+                         CONSTRAINT pk_cliente PRIMARY KEY (rut)
+);
+
+CREATE TABLE reserva (
+                         id           INT          NOT NULL AUTO_INCREMENT,
+                         codigo       CHAR(8)      NOT NULL,
+                         horas        INT          NOT NULL,
+                         estado       VARCHAR(15)  NOT NULL,
+                         tipo         VARCHAR(10)  NOT NULL,
+                         rut_cliente  VARCHAR(10)  NOT NULL,
+                         CONSTRAINT pk_reserva PRIMARY KEY (id),
+                         CONSTRAINT uq_reserva_codigo UNIQUE (codigo),
+                         CONSTRAINT fk_reserva_cliente FOREIGN KEY (rut_cliente) REFERENCES cliente (rut),
+                         CONSTRAINT ck_reserva_horas CHECK (horas BETWEEN 1 AND 3),
+                         CONSTRAINT ck_reserva_estado CHECK (estado IN ('RESERVADA', 'EN_JUEGO', 'FINALIZADA')),
+                         CONSTRAINT ck_reserva_tipo CHECK (tipo IN ('FUTBOL', 'TENIS'))
+);
+
+CREATE TABLE reserva_futbol (
+                                id_reserva   INT          NOT NULL,
+                                tipo_pasto   VARCHAR(10)  NOT NULL,
+                                con_arbitro  BOOLEAN      NOT NULL,
+                                con_luz      BOOLEAN      NOT NULL,
+                                CONSTRAINT pk_reserva_futbol PRIMARY KEY (id_reserva),
+                                CONSTRAINT fk_futbol_reserva FOREIGN KEY (id_reserva) REFERENCES reserva (id) ON DELETE CASCADE,
+                                CONSTRAINT ck_futbol_pasto CHECK (tipo_pasto IN ('SINTETICO', 'NATURAL'))
+);
+
+CREATE TABLE reserva_tenis (
+                               id_reserva         INT          NOT NULL,
+                               superficie         VARCHAR(10)  NOT NULL,
+                               arrienda_raquetas  BOOLEAN      NOT NULL,
+                               CONSTRAINT pk_reserva_tenis PRIMARY KEY (id_reserva),
+                               CONSTRAINT fk_tenis_reserva FOREIGN KEY (id_reserva) REFERENCES reserva (id) ON DELETE CASCADE,
+                               CONSTRAINT ck_tenis_superficie CHECK (superficie IN ('CEMENTO', 'ARCILLA'))
+);
+
+-- Clientes iniciales (cambia los RUT y teléfonos por los reales si quieres)
+INSERT INTO cliente (rut, nombre, telefono) VALUES ('11111111-1', 'José Correa', '911111111');
+INSERT INTO cliente (rut, nombre, telefono) VALUES ('22222222-2', 'Jonny Lucero', '922222222');

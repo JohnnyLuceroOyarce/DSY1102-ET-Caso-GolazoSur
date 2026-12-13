@@ -35,7 +35,9 @@
                   <Label text="Código" GridPane.rowIndex="1" />
                   <TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                   <Label text="Horas de uso" GridPane.rowIndex="2" />
-                  <ComboBox prefHeight="25.0" prefWidth="191.0" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <ComboBox fx:id="cmbHoras" prefHeight="25.0" prefWidth="191.0" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label text="Cliente" GridPane.rowIndex="3" />
+                  <ComboBox fx:id="cmbCliente" maxWidth="1.7976931348623157E308" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                </children>
                <rowConstraints>
                   <RowConstraints />
@@ -122,6 +124,7 @@
                <children>
                   <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#editarArriendo" text="Editar" />
                   <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminarArriendo" text="Eliminar" />
+                  <Button fx:id="btnAvanzar" mnemonicParsing="false" onAction="#avanzarEstado" text="Avanzar estado" />
                </children>
             </HBox>
          </children>
