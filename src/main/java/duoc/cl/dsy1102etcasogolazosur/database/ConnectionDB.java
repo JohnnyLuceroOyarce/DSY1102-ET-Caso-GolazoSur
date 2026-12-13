@@ -20,4 +20,14 @@ public class ConnectionDB {
             System.out.println(e.getMessage());
         }
     }
+
+    public static void cerrarConexion(Connection con) {
+        if(con != null) {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
 }
