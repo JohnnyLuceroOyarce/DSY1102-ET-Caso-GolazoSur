@@ -23,6 +23,6 @@ public class MensajesController {
         ButtonType yesButton = new ButtonType("Si");
         ButtonType noButton = new ButtonType("No");
         alerta.getButtonTypes().setAll(yesButton, noButton);
-        return alerta.showAndWait().orElse(ButtonType.NO) == ButtonType.YES;
+        return alerta.showAndWait().orElse(noButton) == yesButton;
     }
 }
