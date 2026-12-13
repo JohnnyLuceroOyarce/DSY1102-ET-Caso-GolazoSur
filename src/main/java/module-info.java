@@ -1,6 +1,7 @@
 module duoc.cl.dsy1102etcasogolazosur {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
 
 
     opens duoc.cl.dsy1102etcasogolazosur to javafx.fxml;

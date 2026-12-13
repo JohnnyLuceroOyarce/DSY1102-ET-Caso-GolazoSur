@@ -29,13 +29,13 @@
             <version>${javafx.version}</version>
         </dependency>
 
-        <!-- Gson: lectura y escritura de archivos JSON (ya configurado) -->
+        <!-- Gson: lectura y escritura de archivos JSON  -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.11.0</version>
         </dependency>
-        <!-- Agrega aquí la dependencia del conector de MySQL para trabajar con la base de datos -->
+        <!-- Dependencia del conector de MySQL para trabajar con la base de datos -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>

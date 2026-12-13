@@ -102,7 +102,7 @@
    <center>
       <VBox spacing="8.0" BorderPane.alignment="CENTER">
          <children>
-            <TableView fx:id="tablaEquipos" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tablaArriendos" VBox.vgrow="ALWAYS">
                <columns>
                   <TableColumn fx:id="colNombre" prefWidth="93.3333410024643" text="Nombre Cliente" />
                   <TableColumn fx:id="colTipoChancha" prefWidth="111.00003814697266" text="Tipo cancha" />

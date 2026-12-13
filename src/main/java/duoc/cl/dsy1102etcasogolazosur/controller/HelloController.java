@@ -1,5 +1,7 @@
 package duoc.cl.dsy1102etcasogolazosur.controller;
 
+import duoc.cl.dsy1102etcasogolazosur.Repository.ReservaRepository;
+import duoc.cl.dsy1102etcasogolazosur.model.Reserva;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -19,13 +21,16 @@ import java.util.Locale;
 
 public class HelloController {
 
-    @FXML private TableView tablaEquipos;
-    @FXML private TableColumn<String,String> colNombre;
-    @FXML private TableColumn<String,String> colTipoChancha;
-    @FXML private TableColumn colCodigo;
-    @FXML private TableColumn colHorasUso;
-    @FXML private TableColumn colEstado;
-    @FXML private TableColumn colCosto;
+    private final ReservaRepository reservaRepositoryRepository = new ReservaRepository();
+    private final ObservableList<Reserva> personas = FXCollections.observableArrayList();
+
+    @FXML private TableView<Reserva> tablaArriendos;
+    @FXML private TableColumn<Reserva,String> colNombre;
+    @FXML private TableColumn<Reserva,String> colTipoChancha;
+    @FXML private TableColumn<Reserva,String> colCodigo;
+    @FXML private TableColumn<Reserva,Number> colHorasUso;
+    @FXML private TableColumn<Reserva,String> colEstado;
+    @FXML private TableColumn<Reserva,Number> colCosto;
     @FXML private Label lblMensaje;
     @FXML private Button btnEliminar;
     @FXML private Button btnEditar;
@@ -41,9 +46,7 @@ public class HelloController {
     @FXML private Label welcomeText;
 
     @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
-    }
+    private void initialize() {}
 
     @FXML
     public void editarArriendo() {
