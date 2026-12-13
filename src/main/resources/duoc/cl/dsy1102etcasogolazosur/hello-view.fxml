@@ -61,7 +61,7 @@
                   <RowConstraints />
                </rowConstraints>
             </GridPane>
-            <CheckBox fx:id="chlConArbitro" text="Con arbrito" />
+            <CheckBox fx:id="chlConArbitro" text="Con árbitro" />
             <CheckBox fx:id="chkConluz" text="Con luz" />
             <Separator />
             <Label text="Datos de cancha de tenis" />
@@ -117,7 +117,7 @@
                   <TableColumn fx:id="colCosto" maxWidth="150.66668701171875" prefWidth="150.66668701171875" text="Costo arriendo" />
                </columns>
                <placeholder>
-                  <Label text="No hay equipos para mostrar." />
+                  <Label text="No hay reservas para mostrar." />
                </placeholder>
             </TableView>
             <HBox spacing="8.0">

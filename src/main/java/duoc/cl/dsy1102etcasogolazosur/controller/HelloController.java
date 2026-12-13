@@ -56,6 +56,7 @@ public class HelloController {
     @FXML private TextField txtCodigo;
     @FXML private ComboBox<String> cmbTipo;
     @FXML private Label welcomeText;
+    @FXML private Button btnAvanzar;
 
     @FXML
     private void initialize() {
@@ -75,7 +76,7 @@ public class HelloController {
 
     @FXML
     public void editarArriendo() {
-        
+
     }
     @FXML
     public void eliminarArriendo() {
