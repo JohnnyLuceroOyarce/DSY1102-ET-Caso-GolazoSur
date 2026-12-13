@@ -55,7 +55,7 @@
                </columnConstraints>
                <children>
                   <Label text="Tipo de pasto" GridPane.rowIndex="0" />
-                  <ComboBox fx:id="cmbPasto" prefHeight="25.0" prefWidth="187.0" GridPane.columnIndex="1" />
+                  <ComboBox fx:id="cmbPasto" prefHeight="25.0" prefWidth="187.0" promptText="Seleccione" GridPane.columnIndex="1" />
                </children>
                <rowConstraints>
                   <RowConstraints />
@@ -81,7 +81,7 @@
                </columnConstraints>
                <children>
                   <Label text="Superficie" GridPane.rowIndex="0" />
-                  <ComboBox fx:id="cmbSuperficie" prefHeight="25.0" prefWidth="186.0" GridPane.columnIndex="1" />
+                  <ComboBox fx:id="cmbSuperficie" prefHeight="25.0" prefWidth="186.0" promptText="Seleccione" GridPane.columnIndex="1" />
                </children>
                <rowConstraints>
                   <RowConstraints />
@@ -106,15 +106,15 @@
          <children>
             <TableView fx:id="tablaArriendos" VBox.vgrow="ALWAYS">
                <columns>
-                  <TableColumn fx:id="colId" prefWidth="59.000001311302185" text="Id reserva" />
-                  <TableColumn fx:id="colRut" prefWidth="75.0" text="Rut" />
-                  <TableColumn fx:id="colTelefono" prefWidth="76.33334732055664" text="Telefono" />
-                  <TableColumn fx:id="colNombre" minWidth="0.0" prefWidth="93.33334732055664" text="Nombre Cliente" />
-                  <TableColumn fx:id="colCodigo" prefWidth="55.333343505859375" text="Código" />
-                  <TableColumn fx:id="colTipoChancha" prefWidth="84.33329772949219" text="Tipo cancha" />
-                  <TableColumn fx:id="colHorasUso" minWidth="0.0" prefWidth="33.3333740234375" text="Uso" />
-                  <TableColumn fx:id="colEstado" minWidth="0.0" prefWidth="52.000030517578125" text="Estado" />
-                  <TableColumn fx:id="colCosto" maxWidth="150.66668701171875" prefWidth="150.66668701171875" text="Costo arriendo" />
+                  <TableColumn fx:id="colId" prefWidth="60.33334481716156" text="Id reserva" />
+                  <TableColumn fx:id="colRut" prefWidth="81.00000381469727" text="Rut" />
+                  <TableColumn fx:id="colTelefono" prefWidth="70.66665649414062" text="Telefono" />
+                  <TableColumn fx:id="colNombre" minWidth="0.0" prefWidth="92.99998474121094" text="Nombre Cliente" />
+                  <TableColumn fx:id="colCodigo" prefWidth="65.3333740234375" text="Código" />
+                  <TableColumn fx:id="colTipoChancha" prefWidth="78.0" text="Tipo cancha" />
+                  <TableColumn fx:id="colHorasUso" minWidth="0.0" prefWidth="27.6666259765625" text="Uso" />
+                  <TableColumn fx:id="colEstado" minWidth="0.0" prefWidth="90.33340454101562" text="Estado" />
+                  <TableColumn fx:id="colCosto" maxWidth="150.66668701171875" prefWidth="90.99993896484375" text="Costo arriendo" />
                </columns>
                <placeholder>
                   <Label text="No hay reservas para mostrar." />
