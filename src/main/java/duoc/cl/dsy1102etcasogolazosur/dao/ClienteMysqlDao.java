@@ -27,4 +27,19 @@ public class ClienteMysqlDao implements ClienteDao {
         }
         return clientes;
     }
+
+    @Override
+    public void insertar(Cliente cliente) {
+        String sql = "insert into cliente (rut, nombre, telefono) values (?,?,?)";
+        try(Connection con = ConnectionDB.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql)){
+            ps.setString(1, cliente.getRut());
+            ps.setString(2, cliente.getNombre());
+            ps.setString(3,cliente.getTelefono());
+            ps.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaException("No se pudo registrar el cliente: "+e.getMessage(),e);
+        }
+    }
+
 }

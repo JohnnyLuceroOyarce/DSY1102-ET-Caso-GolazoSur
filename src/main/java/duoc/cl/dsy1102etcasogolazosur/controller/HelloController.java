@@ -1,5 +1,6 @@
 package duoc.cl.dsy1102etcasogolazosur.controller;
 
+import duoc.cl.dsy1102etcasogolazosur.Repository.ClienteRepository;
 import duoc.cl.dsy1102etcasogolazosur.Repository.ReservaRepository;
 import duoc.cl.dsy1102etcasogolazosur.dao.ClienteMysqlDao;
 import duoc.cl.dsy1102etcasogolazosur.dao.PersistenciaException;
@@ -68,7 +69,7 @@ public class HelloController {
     @FXML private TextField txtNombre;
     @FXML private Button btnRegistrarCliente;
 
-    private final ClienteMysqlDao clienteDao = new ClienteMysqlDao();
+    private final ClienteRepository clienteRepository = new ClienteRepository();
     private final NumberFormat formatoPesos = NumberFormat.getIntegerInstance(new Locale("es", "CL"));
 
     // Reserva que se está editando (null si se está registrando una nueva)
@@ -115,7 +116,8 @@ public class HelloController {
         limpiarCampos();
 
         try {
-            cmbCliente.setItems(FXCollections.observableArrayList(clienteDao.listarClientes()));
+            clienteRepository.cargar();
+            cmbCliente.setItems(FXCollections.observableArrayList(clienteRepository.listar()));
             refrescarTabla();
             lblMensaje.setText("Listo. Hay " + reservas.size() + " reserva(s) registrada(s).");
         } catch (PersistenciaException e) {
@@ -225,6 +227,27 @@ public class HelloController {
     }
 
     @FXML
+    public void registrarCliente(){
+        try {
+            Cliente cliente = new Cliente(txtRut.getText(),txtNombre.getText(),txtTelefono.getText());
+            if (clienteRepository.buscarPorRut(cliente.getRut()) != null){
+                mensaje.mostrarError("Ya existe un cliente con el Rut " + cliente.getRut() + ".");
+                return;
+            }
+            clienteRepository.guardar(cliente);
+
+            cmbCliente.setItems(FXCollections.observableArrayList(clienteRepository.listar()));
+            cmbCliente.setValue(buscarCliente(cliente.getRut()));
+            txtRut.clear();
+            txtNombre.clear();
+            txtTelefono.clear();
+            lblMensaje.setText("Cliente " + cliente.getNombre() + " registrado");
+        }catch (IllegalArgumentException | PersistenciaException e){
+            mensaje.mostrarError(e.getMessage());
+        }
+    }
+
+    @FXML
     public void avanzarEstado() {
         Reserva seleccionada = tablaArriendos.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
@@ -289,10 +312,5 @@ public class HelloController {
         chkConluz.setDisable(!esFutbol);
         cmbSuperficie.setDisable(!esTenis);
         chkRaquetas.setDisable(!esTenis);
-    }
-
-
-    public void registrarCliente() {
-
     }
 }
