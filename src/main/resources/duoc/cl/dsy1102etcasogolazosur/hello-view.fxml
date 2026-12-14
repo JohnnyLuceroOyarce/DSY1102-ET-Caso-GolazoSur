@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane prefHeight="520.0" prefWidth="980.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="duoc.cl.dsy1102etcasogolazosur.controller.HelloController">
+<BorderPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="556.0" prefWidth="1210.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="duoc.cl.dsy1102etcasogolazosur.controller.HelloController">
    <top>
       <Label text="GolazoSur — Registro de arriendos" BorderPane.alignment="CENTER_LEFT">
          <font>
@@ -91,7 +91,7 @@
             <Separator />
             <HBox spacing="8.0">
                <children>
-                  <Button fx:id="btnRegistrar" defaultButton="true" mnemonicParsing="false" onAction="#registrarArriendo" prefWidth="130.0" text="Registrar" />
+                  <Button fx:id="btnRegistrar" defaultButton="true" mnemonicParsing="false" onAction="#registrarArriendo" prefWidth="130.0" text="Registrar Arriendo" />
                   <Button fx:id="cancelar" mnemonicParsing="false" onAction="#btnCancelar" text="Cancelar edición" />
                </children>
             </HBox>
@@ -102,19 +102,50 @@
       </VBox>
    </left>
    <center>
-      <VBox spacing="8.0" BorderPane.alignment="CENTER">
+      <VBox fillWidth="false" maxWidth="-Infinity" prefHeight="442.0" prefWidth="177.0" spacing="8.0" BorderPane.alignment="CENTER_LEFT">
+         <BorderPane.margin>
+            <Insets bottom="8.0" left="8.0" right="16.0" top="4.0" />
+         </BorderPane.margin>
          <children>
-            <TableView fx:id="tablaArriendos" VBox.vgrow="ALWAYS">
+            <Label text="Datos de cliente">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Label prefHeight="17.0" prefWidth="124.0" text="Rut:" />
+            <TextField fx:id="txtRut" prefHeight="30.0" prefWidth="177.0" promptText="Ingrese el rut del cliente" />
+            <Separator prefWidth="200.0" />
+            <Label prefHeight="17.0" prefWidth="165.0" text="Telefono:" />
+            <TextField fx:id="txtTelefono" layoutX="10.0" layoutY="63.0" prefHeight="30.0" prefWidth="177.0" promptText="Ingrese el telefono del cliente" />
+            <Separator prefWidth="200.0" />
+            <Label layoutX="10.0" layoutY="101.0" prefHeight="17.0" prefWidth="165.0" text="Nombre:" />
+            <TextField fx:id="txtNombre" layoutX="10.0" layoutY="126.0" prefHeight="30.0" prefWidth="177.0" promptText="Ingrese el nombre del cliente" />
+            <Separator prefWidth="200.0" />
+            <Button fx:id="btnRegistrarCliente" defaultButton="true" mnemonicParsing="false" onAction="#registrarCliente" prefHeight="25.0" prefWidth="127.0" text="Registrar cliente" />
+         </children>
+      </VBox>
+   </center>
+   <bottom>
+      <Label fx:id="lblMensaje" maxWidth="1.7976931348623157E308" style="-fx-background-color: #eef4ec; -fx-border-color: #b9cfb3; -fx-padding: 8;" text="Mensajes" wrapText="true" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="12.0" left="16.0" right="16.0" />
+         </BorderPane.margin>
+      </Label>
+   </bottom>
+   <right>
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="461.0" prefWidth="710.0" BorderPane.alignment="BASELINE_LEFT">
+         <children>
+            <TableView fx:id="tablaArriendos" editable="true" maxWidth="-Infinity" prefHeight="435.0" prefWidth="800.0" VBox.vgrow="ALWAYS">
                <columns>
                   <TableColumn fx:id="colId" prefWidth="60.33334481716156" text="Id reserva" />
                   <TableColumn fx:id="colRut" prefWidth="81.00000381469727" text="Rut" />
-                  <TableColumn fx:id="colTelefono" prefWidth="70.66665649414062" text="Telefono" />
-                  <TableColumn fx:id="colNombre" minWidth="0.0" prefWidth="92.99998474121094" text="Nombre Cliente" />
+                  <TableColumn fx:id="colTelefono" prefWidth="97.00006103515625" text="Telefono" />
+                  <TableColumn fx:id="colNombre" minWidth="0.0" prefWidth="102.66664123535156" text="Nombre Cliente" />
                   <TableColumn fx:id="colCodigo" prefWidth="65.3333740234375" text="Código" />
-                  <TableColumn fx:id="colTipoChancha" prefWidth="78.0" text="Tipo cancha" />
-                  <TableColumn fx:id="colHorasUso" minWidth="0.0" prefWidth="27.6666259765625" text="Uso" />
-                  <TableColumn fx:id="colEstado" minWidth="0.0" prefWidth="90.33340454101562" text="Estado" />
-                  <TableColumn fx:id="colCosto" maxWidth="150.66668701171875" prefWidth="90.99993896484375" text="Costo arriendo" />
+                  <TableColumn fx:id="colTipoChancha" prefWidth="72.666748046875" text="Tipo cancha" />
+                  <TableColumn fx:id="colHorasUso" minWidth="0.0" prefWidth="29.999908447265625" text="Uso" />
+                  <TableColumn fx:id="colEstado" minWidth="0.0" prefWidth="85.00006103515625" text="Estado" />
+                  <TableColumn fx:id="colCosto" maxWidth="306.66666666666663" prefWidth="140.333251953125" text="Costo arriendo" />
                </columns>
                <placeholder>
                   <Label text="No hay reservas para mostrar." />
@@ -129,15 +160,8 @@
             </HBox>
          </children>
          <BorderPane.margin>
-            <Insets bottom="8.0" left="8.0" right="16.0" top="4.0" />
+            <Insets />
          </BorderPane.margin>
       </VBox>
-   </center>
-   <bottom>
-      <Label fx:id="lblMensaje" maxWidth="1.7976931348623157E308" style="-fx-background-color: #eef4ec; -fx-border-color: #b9cfb3; -fx-padding: 8;" text="Mensajes" wrapText="true" BorderPane.alignment="CENTER">
-         <BorderPane.margin>
-            <Insets bottom="12.0" left="16.0" right="16.0" />
-         </BorderPane.margin>
-      </Label>
-   </bottom>
+   </right>
 </BorderPane>

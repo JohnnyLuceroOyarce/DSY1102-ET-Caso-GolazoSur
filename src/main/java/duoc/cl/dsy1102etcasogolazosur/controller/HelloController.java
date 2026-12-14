@@ -35,6 +35,7 @@ public class HelloController {
     private final ObservableList<Reserva> reservas = FXCollections.observableArrayList();
 
 
+
     MensajesController mensaje = new MensajesController();
 
     @FXML private TableView<Reserva> tablaArriendos;
@@ -62,6 +63,10 @@ public class HelloController {
     @FXML private ComboBox<Integer> cmbHoras;
     @FXML private ComboBox<Cliente> cmbCliente;
     @FXML private Button btnAvanzar;
+    @FXML private TextField txtRut;
+    @FXML private TextField txtTelefono;
+    @FXML private TextField txtNombre;
+    @FXML private Button btnRegistrarCliente;
 
     private final ClienteMysqlDao clienteDao = new ClienteMysqlDao();
     private final NumberFormat formatoPesos = NumberFormat.getIntegerInstance(new Locale("es", "CL"));
@@ -287,4 +292,7 @@ public class HelloController {
     }
 
 
+    public void registrarCliente() {
+
+    }
 }
