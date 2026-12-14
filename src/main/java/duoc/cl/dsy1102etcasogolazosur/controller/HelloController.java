@@ -67,6 +67,7 @@ public class HelloController {
     @FXML private TextField txtRut;
     @FXML private TextField txtTelefono;
     @FXML private TextField txtNombre;
+    @FXML private Button btnEliminarCliente;
     @FXML private Button btnRegistrarCliente;
 
     private final ClienteRepository clienteRepository = new ClienteRepository();
@@ -227,9 +228,13 @@ public class HelloController {
     }
 
     @FXML
-    public void registrarCliente(){
+    private void registrarCliente(){
         try {
             Cliente cliente = new Cliente(txtRut.getText(),txtNombre.getText(),txtTelefono.getText());
+            if(txtRut.getText().isEmpty() || txtNombre.getText().isEmpty() || txtTelefono.getText().isEmpty()){
+                mensaje.mostrarError("Ningun campo debe estar vacio");
+                return;
+            }
             if (clienteRepository.buscarPorRut(cliente.getRut()) != null){
                 mensaje.mostrarError("Ya existe un cliente con el Rut " + cliente.getRut() + ".");
                 return;
@@ -238,14 +243,33 @@ public class HelloController {
 
             cmbCliente.setItems(FXCollections.observableArrayList(clienteRepository.listar()));
             cmbCliente.setValue(buscarCliente(cliente.getRut()));
-            txtRut.clear();
-            txtNombre.clear();
-            txtTelefono.clear();
+            limpiarCampos();
             lblMensaje.setText("Cliente " + cliente.getNombre() + " registrado");
         }catch (IllegalArgumentException | PersistenciaException e){
             mensaje.mostrarError(e.getMessage());
         }
     }
+
+    @FXML
+    private void eliminarCliente(){
+        Cliente seleccionado = cmbCliente.getValue();
+        if (seleccionado == null) {
+            mensaje.mostrarError("Debe seleccionar un cliente para eliminar");
+            return;
+        }
+        if(!mensaje.confirmar("Desea eliminar el cliente" + seleccionado.getNombre()+"?")){
+            return;
+        }
+        try {
+            clienteRepository.eliminar(seleccionado);
+            lblMensaje.setText("Cliente " + seleccionado.getNombre() + " eliminado correctamente.");
+            recargarClientes();
+            limpiarCampos();
+        }catch (IllegalArgumentException | PersistenciaException e){
+            mensaje.mostrarError(e.getMessage());
+        }
+    }
+
 
     @FXML
     public void avanzarEstado() {
@@ -282,6 +306,9 @@ public class HelloController {
         chlConArbitro.setSelected(false);
         chkConluz.setSelected(false);
         chkRaquetas.setSelected(false);
+        txtRut.clear();
+        txtNombre.clear();
+        txtTelefono.clear();
         btnRegistrar.setText("Registrar");
         actualizarCamposSegunTipo();
         tablaArriendos.getSelectionModel().clearSelection();
@@ -292,6 +319,11 @@ public class HelloController {
     private void refrescarTabla() {
         reservaRepository.cargar();
         reservas.setAll(reservaRepository.listar());
+    }
+
+    private void recargarClientes(){
+        clienteRepository.cargar();
+        cmbCliente.setItems(FXCollections.observableArrayList(clienteRepository.listar()));;
     }
 
     private Cliente buscarCliente(String rut) {

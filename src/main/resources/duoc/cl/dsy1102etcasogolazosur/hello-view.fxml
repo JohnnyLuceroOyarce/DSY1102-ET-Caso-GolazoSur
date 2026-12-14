@@ -121,7 +121,8 @@
             <Label layoutX="10.0" layoutY="101.0" prefHeight="17.0" prefWidth="165.0" text="Nombre:" />
             <TextField fx:id="txtNombre" layoutX="10.0" layoutY="126.0" prefHeight="30.0" prefWidth="177.0" promptText="Ingrese el nombre del cliente" />
             <Separator prefWidth="200.0" />
-            <Button fx:id="btnRegistrarCliente" defaultButton="true" mnemonicParsing="false" onAction="#registrarCliente" prefHeight="25.0" prefWidth="127.0" text="Registrar cliente" />
+            <Button fx:id="btnRegistrarCliente" defaultButton="true" mnemonicParsing="false" onAction="#registrarCliente" prefHeight="25.0" prefWidth="160.0" text="Registrar cliente" />
+            <Button fx:id="btnEliminarCliente" defaultButton="true" layoutX="10.0" layoutY="261.0" mnemonicParsing="false" onAction="#eliminarCliente" prefHeight="25.0" prefWidth="162.0" text="Eliminar Cliente" />
          </children>
       </VBox>
    </center>

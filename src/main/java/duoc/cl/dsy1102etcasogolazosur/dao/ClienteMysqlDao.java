@@ -42,4 +42,17 @@ public class ClienteMysqlDao implements ClienteDao {
         }
     }
 
+
+    @Override
+    public void eliminar(String rut) {
+        String sql = "delete from cliente where rut=?";
+        try (Connection con = ConnectionDB.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, rut);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("No se pudo eliminar el cliente: " + e.getMessage(), e);
+        }
+    }
+
 }

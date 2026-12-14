@@ -9,4 +9,7 @@ public interface ClienteDao {
     List<Cliente> listarClientes();
 
     void insertar(Cliente cliente);
+
+
+    void eliminar(String rut);
 }

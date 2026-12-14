@@ -29,9 +29,17 @@ public class ClienteRepository {
         }
         return null;
     }
+    public void eliminar(Cliente cliente){
+        clienteMysqlDao.eliminar(cliente.getRut());
+        cargar();
+
+
+    }
 
     public void guardar(Cliente cliente){
         clienteMysqlDao.insertar(cliente);
         cargar();
     }
+
+
 }
